@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faximix - Serviços de Limpeza</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f4f4f4;
+    }
+
+    header {
+      background: #6c757d;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      background: #495057;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px;
+      position: sticky;
+      top: 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+    }
+
+    .banner {
+      background: url('https://images.unsplash.com/photo-1581578731548-c64695cc6952') no-repeat center/cover;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 30px;
+      font-weight: bold;
+      text-shadow: 2px 2px 5px black;
+      animation: fadeIn 2s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px);} 
+      to { opacity: 1; transform: translateY(0);} 
+    }
+
+    .container {
+      padding: 40px;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 400px;
+    }
+
+    input, textarea {
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #6c757d;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #495057;
+    }
+
+    .whatsapp {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25d366;
+      color: white;
+      padding: 15px;
+      border-radius: 50%;
+      font-size: 20px;
+      text-decoration: none;
+    }
+
+    footer {
+      background: #6c757d;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Faximix</h1>
+  <p>Especialistas em limpeza residencial, comercial e condomínios</p>
+</header>
+
+<nav>
+  <a href="#">Início</a>
+  <a href="#servicos">Serviços</a>
+  <a href="#sobre">Sobre</a>
+  <a href="#contato">Contato</a>
+</nav>
+
+<div class="banner">
+  Limpeza profissional com qualidade
+</div>
+
+<div class="container" id="servicos">
+  <h2>Nossos Serviços</h2>
+  <div class="services">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1560185007-c5ca9d2c014d" alt="Limpeza residencial">
+      <h3>Residencial</h3>
+      <p>Limpeza diária, semanal ou mensal para sua casa.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c" alt="Escritório">
+      <h3>Escritórios</h3>
+      <p>Ambiente limpo e organizado para sua empresa.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e" alt="Condomínio">
+      <h3>Condomínios</h3>
+      <p>Serviços completos para áreas comuns.</p>
+    </div>
+
+  </div>
+</div>
+
+<div class="container" id="sobre">
+  <h2>Sobre a Faximix</h2>
+  <p>A Faximix é uma empresa localizada em São Paulo, especializada em limpeza profissional com planos flexíveis: diários, semanais e mensais.</p>
+</div>
+
+<div class="container" id="contato">
+  <h2>Contato</h2>
+
+  <form onsubmit="enviarMensagem(event)">
+    <input type="text" placeholder="Seu nome" required>
+    <input type="email" placeholder="Seu email" required>
+    <textarea placeholder="Sua mensagem" required></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+
+  <br>
+  <p><strong>Localização:</strong> São Paulo - SP</p>
+  <p><strong>Email:</strong> contato@faximix.com</p>
+  <p><strong>Telefone:</strong> (11) 99999-9999</p>
+</div>
+
+<a class="whatsapp" href="https://wa.me/5511999999999" target="_blank">💬</a>
+
+<footer>
+  <p>© 2026 Faximix - Todos os direitos reservados</p>
+</footer>
+
+<script>
+function enviarMensagem(e) {
+  e.preventDefault();
+  alert("Mensagem enviada com sucesso! Em breve entraremos em contato.");
+}
+</script>
+
+</body>
+</html>
